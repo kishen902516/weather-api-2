@@ -17,7 +17,9 @@
       "Bash(rm:*)",
       "Bash(git init:*)",
       "Bash(git remote add:*)",
-      "Bash(git branch:*)"
+      "Bash(git branch:*)",
+      "mcp__github__create_issue",
+      "Bash(mvn test:*)"
     ],
     "deny": [],
     "ask": []
