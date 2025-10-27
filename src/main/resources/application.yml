@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: weather-api
+  profiles:
+    active: dev
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Azure Application Insights
+azure:
+  application-insights:
+    enabled: true
+    connection-string: ${APPLICATIONINSIGHTS_CONNECTION_STRING:}
+    web:
+      enable-W3C-distributed-tracing: true
+    customDimensions:
+      environment: ${SPRING_PROFILES_ACTIVE:local}
+      service: ${spring.application.name}
+    sampling:
+      percentage: 100
+    performance-counters:
+      enabled: true
+    heartbeat:
+      enabled: true
+      interval: 900
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  metrics:
+    export:
+      azure:
+        enabled: true
+
+# OpenAPI Documentation
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.weather.api: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

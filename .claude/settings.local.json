@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p springboot-cli/{bin/commands,templates/{base,layers/{domain,application,infrastructure,api},security,observability,eventsourcing/{full,lite},camel/routes},generators/openapi-generator,config,docs})",
+      "Bash(chmod +x /home/kishen90/java/springboot-cli/bin/commands/add-client.sh)",
+      "Bash(mkdir:*)",
+      "Bash(tree:*)",
+      "WebFetch(domain:developer.data.gov.my)",
+      "SlashCommand(/github-setup-check)",
+      "mcp__github__get_file_contents",
+      "mcp__github__list_issues",
+      "mcp__github__list_pull_requests",
+      "mcp__github__search_repositories",
+      "SlashCommand(/springboot-init --name weather-api --package com.weather.api --database mssql --features resilience)",
+      "Bash(springboot-cli init:*)",
+      "Bash(cp:*)",
+      "Bash(rm:*)",
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(git branch:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
